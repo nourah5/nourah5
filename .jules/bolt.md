@@ -1,0 +1,3 @@
+## 2024-05-23 - [Dashboard Re-rendering Optimization]
+**Learning:** In the `MainContent` component, changing the active tab caused a full re-render of all child components (`Timeline`, `TemplateGrid`, `SelfLearningGraph`, `GenerateButton`). Even though these components received no props that changed, they were re-executed because they were not memoized and were instantiated inside the render function of the parent.
+**Action:** Wrap heavy dashboard widgets in `React.memo` when they are children of a stateful container, especially if they don't depend on the changing state. Extract static data arrays outside of components to prevent re-allocation.
