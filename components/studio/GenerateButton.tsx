@@ -1,10 +1,10 @@
 "use client";
 
 import { Wand2, Loader2, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useState, memo } from "react";
 import { cn } from "@/lib/utils";
 
-export function GenerateButton() {
+function GenerateButtonComponent() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -90,3 +90,6 @@ export function GenerateButton() {
     </div>
   );
 }
+
+// Optimization: Use React.memo
+export const GenerateButton = memo(GenerateButtonComponent);

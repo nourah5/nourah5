@@ -1,15 +1,17 @@
 "use client";
 
 import { Plus, GripVertical, Image as ImageIcon, Video, Type } from "lucide-react";
+import { memo } from "react";
 
-export function Timeline() {
-  const scenes = [
-    { id: 1, type: "image", duration: "5s", title: "المشهد الافتتاحي", icon: ImageIcon },
-    { id: 2, type: "video", duration: "8s", title: "لقطة جوية - الرياض", icon: Video },
-    { id: 3, type: "text", duration: "4s", title: "نص متحرك", icon: Type },
-    { id: 4, type: "image", duration: "5s", title: "شعار الشركة", icon: ImageIcon },
-  ];
+// Optimization: Define static data outside component to prevent recreation on render
+const scenes = [
+  { id: 1, type: "image", duration: "5s", title: "المشهد الافتتاحي", icon: ImageIcon },
+  { id: 2, type: "video", duration: "8s", title: "لقطة جوية - الرياض", icon: Video },
+  { id: 3, type: "text", duration: "4s", title: "نص متحرك", icon: Type },
+  { id: 4, type: "image", duration: "5s", title: "شعار الشركة", icon: ImageIcon },
+];
 
+function TimelineComponent() {
   return (
     <div className="w-full bg-card-bg/30 border border-card-border rounded-xl p-4 space-y-4">
       <div className="flex items-center justify-between">
@@ -77,3 +79,6 @@ export function Timeline() {
     </div>
   );
 }
+
+// Optimization: Use React.memo to prevent unnecessary re-renders when parent state changes
+export const Timeline = memo(TimelineComponent);
