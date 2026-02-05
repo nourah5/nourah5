@@ -1,10 +1,15 @@
 "use client";
 
+import { memo } from "react";
 import { Wand2, Loader2, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-export function GenerateButton() {
+// ⚡ Bolt Performance Optimization:
+// Wrapped in React.memo to prevent unnecessary re-renders when parent state changes.
+// Since this component manages its own complex state (isGenerating, progress) and has internal timers,
+// avoiding external re-renders helps ensure stability and prevents wasted render cycles.
+export const GenerateButton = memo(function GenerateButton() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -89,4 +94,4 @@ export function GenerateButton() {
       )}
     </div>
   );
-}
+});
