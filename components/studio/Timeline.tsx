@@ -1,8 +1,9 @@
 "use client";
 
+import { memo } from "react";
 import { Plus, GripVertical, Image as ImageIcon, Video, Type } from "lucide-react";
 
-export function Timeline() {
+export const Timeline = memo(function Timeline() {
   const scenes = [
     { id: 1, type: "image", duration: "5s", title: "المشهد الافتتاحي", icon: ImageIcon },
     { id: 2, type: "video", duration: "8s", title: "لقطة جوية - الرياض", icon: Video },
@@ -76,4 +77,4 @@ export function Timeline() {
       </div>
     </div>
   );
-}
+});
