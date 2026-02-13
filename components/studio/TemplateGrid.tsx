@@ -1,8 +1,9 @@
 "use client";
 
+import { memo } from "react";
 import { Play } from "lucide-react";
 
-export function TemplateGrid() {
+export const TemplateGrid = memo(function TemplateGrid() {
   const templates = [
     {
       id: 1,
@@ -56,4 +57,4 @@ export function TemplateGrid() {
       ))}
     </div>
   );
-}
+});
