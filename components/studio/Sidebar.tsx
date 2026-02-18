@@ -3,18 +3,22 @@
 import { useState } from "react";
 import { Mic, FileAudio, MonitorPlay } from "lucide-react";
 
+// Optimization: Moved outside component to prevent re-creation on every render
+const types = [
+  { id: "Marketing", label: "تسويق" },
+  { id: "Education", label: "تعليمي" },
+  { id: "Cinematic", label: "سينمائي" },
+  { id: "Documentary", label: "وثائقي" },
+];
+
+const ASPECT_RATIOS = ["16:9", "9:16", "1:1"];
+const DURATIONS = ["15s", "30s", "1m", "3m", "5m"];
+
 export function Sidebar() {
   const [resolution, setResolution] = useState<"4K" | "8K">("4K");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState("30s");
   const [selectedType, setSelectedType] = useState("Marketing");
-
-  const types = [
-    { id: "Marketing", label: "تسويق" },
-    { id: "Education", label: "تعليمي" },
-    { id: "Cinematic", label: "سينمائي" },
-    { id: "Documentary", label: "وثائقي" },
-  ];
 
   return (
     <aside className="w-80 border-r border-card-border bg-card-bg/50 backdrop-blur flex flex-col h-[calc(100vh-64px)] overflow-y-auto p-4 gap-6 hidden lg:flex">
@@ -73,7 +77,7 @@ export function Sidebar() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-gray-400">الأبعاد (Aspect Ratio)</h3>
         <div className="grid grid-cols-3 gap-2">
-          {["16:9", "9:16", "1:1"].map((ratio) => (
+          {ASPECT_RATIOS.map((ratio) => (
             <button
               key={ratio}
               onClick={() => setAspectRatio(ratio)}
@@ -93,7 +97,7 @@ export function Sidebar() {
       <div className="space-y-3">
         <h3 className="text-sm font-medium text-gray-400">المدة (Duration)</h3>
         <div className="grid grid-cols-3 gap-2">
-          {["15s", "30s", "1m", "3m", "5m"].map((dur) => (
+          {DURATIONS.map((dur) => (
             <button
               key={dur}
               onClick={() => setDuration(dur)}
