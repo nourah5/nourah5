@@ -1,0 +1,3 @@
+## 2024-05-22 - Unnecessary Re-renders in MainContent
+**Learning:** The `MainContent` component holds state (`activeTab`) that triggers a re-render of all its children (`Timeline`, `SelfLearningGraph`, etc.) whenever it changes. Since these children are relatively heavy and don't depend on this state, they were re-rendering unnecessarily.
+**Action:** Wrapped these components in `React.memo` and hoisted static data outside of the component definitions to prevent re-renders and reduce allocation overhead. Future components added to `MainContent` should also be memoized if they don't depend on the parent's state.
