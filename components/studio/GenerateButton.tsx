@@ -1,10 +1,11 @@
 "use client";
 
 import { Wand2, Loader2, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useState, memo } from "react";
 import { cn } from "@/lib/utils";
 
-export function GenerateButton() {
+// Optimization: Wrapped in memo to prevent unnecessary re-renders when parent state updates
+export const GenerateButton = memo(function GenerateButton() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -89,4 +90,4 @@ export function GenerateButton() {
       )}
     </div>
   );
-}
+});
