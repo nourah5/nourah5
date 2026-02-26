@@ -1,10 +1,12 @@
 "use client";
 
+import React, { memo, useState } from "react";
 import { Wand2, Loader2, Sparkles } from "lucide-react";
-import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-export function GenerateButton() {
+// Optimization: Wrap in React.memo to prevent unnecessary re-renders when parent state changes
+// Note: Internal state changes (isGenerating, progress) will still cause this component to re-render, which is expected.
+export const GenerateButton = memo(function GenerateButton() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -89,4 +91,4 @@ export function GenerateButton() {
       )}
     </div>
   );
-}
+});

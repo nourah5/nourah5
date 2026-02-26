@@ -1,8 +1,11 @@
 "use client";
 
+import React, { memo } from "react";
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+// Optimization: Wrap in React.memo to prevent unnecessary re-renders when parent state changes
+// This component uses framer-motion which can be expensive to re-render
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +45,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
