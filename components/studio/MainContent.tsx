@@ -8,16 +8,17 @@ import { TemplateGrid } from "./TemplateGrid";
 import { Timeline } from "./Timeline";
 import { GenerateButton } from "./GenerateButton";
 
+// ⚡ Bolt Optimization: Hoisted static array to prevent reallocation on every activeTab state change
+const tabs = [
+  { id: "search", label: "بحث تلقائي", icon: Search },
+  { id: "text", label: "نص", icon: Type },
+  { id: "image", label: "صور", icon: ImageIcon },
+  { id: "url", label: "رابط موقع", icon: LinkIcon },
+  { id: "footage", label: "لقطات", icon: Film },
+];
+
 export function MainContent() {
   const [activeTab, setActiveTab] = useState("search");
-
-  const tabs = [
-    { id: "search", label: "بحث تلقائي", icon: Search },
-    { id: "text", label: "نص", icon: Type },
-    { id: "image", label: "صور", icon: ImageIcon },
-    { id: "url", label: "رابط موقع", icon: LinkIcon },
-    { id: "footage", label: "لقطات", icon: Film },
-  ];
 
   return (
     <main className="flex-1 p-6 overflow-y-auto">
