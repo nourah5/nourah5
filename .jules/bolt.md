@@ -1,0 +1,3 @@
+## 2024-05-24 - React Anti-Pattern: Static Arrays Inside Components
+**Learning:** This codebase has a recurring anti-pattern of defining static data arrays (`types`, `tabs`, `scenes`, `templates`) inside component render functions. This causes unnecessary array reallocations on every re-render (e.g., when local state like `activeTab` or `resolution` changes). Combined with expensive sub-trees or framer-motion components (like `SelfLearningGraph`), this leads to measurable performance degradation and jank.
+**Action:** Always hoist static arrays outside component scope. Wrap heavy or animated components in `React.memo` if they don't depend on the parent's frequently changing state.
