@@ -1,38 +1,42 @@
 "use client";
 
 import { Play } from "lucide-react";
+import { memo } from "react";
 
-export function TemplateGrid() {
-  const templates = [
-    {
-      id: 1,
-      title: "تحديث استعمار المريخ",
-      subtitle: "دستمتد المريخ",
-      color: "from-orange-600 to-red-900",
-    },
-    {
-      id: 2,
-      title: "الذكاء الاصطناعي في الرعاية",
-      subtitle: "الصحية الوثائقي",
-      color: "from-blue-600 to-cyan-900",
-    },
-    {
-      id: 3,
-      title: "مستقبل الطاقة المستدامة",
-      subtitle: "دستمتد الخضراء",
-      color: "from-green-600 to-emerald-900",
-    },
-    {
-      id: 4,
-      title: "أسرار أعماق المحيطات",
-      subtitle: "دستمتد العمياء",
-      color: "from-indigo-600 to-blue-950",
-    },
-  ];
+// ⚡ Bolt Performance Optimization:
+// 1. Hoisted static TEMPLATES array to prevent recreation on every render
+// 2. Wrapped in React.memo to skip re-renders when parent state changes
+const TEMPLATES = [
+  {
+    id: 1,
+    title: "تحديث استعمار المريخ",
+    subtitle: "دستمتد المريخ",
+    color: "from-orange-600 to-red-900",
+  },
+  {
+    id: 2,
+    title: "الذكاء الاصطناعي في الرعاية",
+    subtitle: "الصحية الوثائقي",
+    color: "from-blue-600 to-cyan-900",
+  },
+  {
+    id: 3,
+    title: "مستقبل الطاقة المستدامة",
+    subtitle: "دستمتد الخضراء",
+    color: "from-green-600 to-emerald-900",
+  },
+  {
+    id: 4,
+    title: "أسرار أعماق المحيطات",
+    subtitle: "دستمتد العمياء",
+    color: "from-indigo-600 to-blue-950",
+  },
+];
 
+export const TemplateGrid = memo(function TemplateGrid() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-      {templates.map((template) => (
+      {TEMPLATES.map((template) => (
         <div
           key={template.id}
           className="group relative aspect-video rounded-xl overflow-hidden cursor-pointer border border-transparent hover:border-primary transition-all"
@@ -56,4 +60,4 @@ export function TemplateGrid() {
       ))}
     </div>
   );
-}
+});

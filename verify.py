@@ -1,25 +1,29 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
+import time
 
-def verify_app():
+def verify_studio_page():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch()
         page = browser.new_page()
 
-        # 1. Landing Page
-        print("Visiting Landing Page...")
-        page.goto("http://localhost:3000")
-        page.wait_for_selector("h1")  # Wait for title
-        page.screenshot(path="landing_page.png", full_page=True)
-        print("Landing page screenshot saved.")
+        # Wait for the server to be ready
+        time.sleep(3)
 
-        # 2. Studio Page
-        print("Visiting Studio Page...")
+        # Navigate to the studio page
         page.goto("http://localhost:3000/studio")
-        page.wait_for_selector("aside") # Wait for sidebar
+
+        # Wait for some content to load to ensure it rendered
+        page.wait_for_selector("text=البحث العالمي وإنشاء")
+
+        # Take a screenshot
         page.screenshot(path="studio_page.png", full_page=True)
-        print("Studio page screenshot saved.")
+
+        # Click a different tab to trigger a state change (testing if memoization works without errors)
+        page.click("text=صور")
+        time.sleep(1) # wait for render
+        page.screenshot(path="studio_page_images_tab.png", full_page=True)
 
         browser.close()
 
 if __name__ == "__main__":
-    verify_app()
+    verify_studio_page()
