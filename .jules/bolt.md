@@ -1,0 +1,3 @@
+## 2024-03-24 - Inline Static Arrays & Unmemoized Heavy Components
+**Learning:** React components defining static arrays (like `tabs`, `scenes`, `templates`) inside the render function cause unnecessary reallocations on every render. Also, heavy sub-trees with `framer-motion` animations (like `SelfLearningGraph`) should be memoized to prevent expensive re-renders when parent states (like `activeTab` in `MainContent`) change.
+**Action:** Always hoist static data arrays outside component scope using screaming snake case (e.g., `SCENES`). Wrap components with expensive render cycles or animations in `React.memo` if they don't depend on changing props.
