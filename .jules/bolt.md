@@ -1,0 +1,3 @@
+## 2024-05-24 - Static Array Reallocation & Missing Memoization
+**Learning:** The application extensively defines static arrays (like scenes, tabs, templates, types) inside component render functions, leading to unnecessary reallocations on every render. Additionally, heavy `framer-motion` components like `SelfLearningGraph` lack memoization, causing them to re-render unnecessarily when parent state (like `activeTab` in `MainContent`) changes.
+**Action:** Always hoist static data arrays outside component scope using screaming snake case (e.g., `SCENES`). Wrap components with expensive sub-trees or animations in `React.memo` to prevent cascading re-renders.
