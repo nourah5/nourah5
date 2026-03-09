@@ -1,0 +1,3 @@
+## 2025-03-09 - Component Render Hoisting
+**Learning:** Found a recurring anti-pattern across multiple `components/studio/` files where static data arrays (like tabs, types, and templates) were defined inside React component functions, leading to unnecessary reallocations and potential garbage collection overhead during re-renders.
+**Action:** Consistently hoisted these static arrays outside of component scope as module-level constants using screaming snake case (e.g., `TABS`, `SCENES`). Also wrapped heavy animation components like `SelfLearningGraph` in `React.memo` to prevent cascading render triggers when parent state updates.
