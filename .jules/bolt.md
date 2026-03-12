@@ -1,0 +1,3 @@
+## 2024-03-12 - Reallocation of Static Data Arrays inside Render Functions
+**Learning:** A recurring anti-pattern was found where static data arrays (e.g. `tabs`, `scenes`, `templates`, `types`) are defined inside the render functions of components. Additionally, components with heavy visual updates or animations (like `SelfLearningGraph`) are not wrapped in `React.memo`, causing them to re-render and re-evaluate expensive operations unnecessarily when the parent's local state (e.g., `activeTab` in `MainContent`) updates.
+**Action:** Always hoist static data arrays outside of component scope using SCREAMING_SNAKE_CASE. Wrap components containing heavy `framer-motion` animations or complex sub-trees with `React.memo` to prevent cascading re-renders.
