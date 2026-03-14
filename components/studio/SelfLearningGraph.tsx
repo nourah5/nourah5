@@ -1,8 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { memo } from "react";
 
-export function SelfLearningGraph() {
+// Wrapped with React.memo() as it contains heavy framer-motion animations
+// Expected impact: Skips re-rendering SelfLearningGraph when the parent MainContent tab switches, improving interface responsiveness.
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +45,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});

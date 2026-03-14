@@ -1,0 +1,3 @@
+## 2024-05-24 - [Avoid static data reallocations & memoize heavy components]
+**Learning:** This codebase frequently defines static data arrays (e.g., `scenes`, `templates`, `tabs`) inside component render functions, leading to unnecessary reallocations on every render. Furthermore, heavy components (like `SelfLearningGraph` containing complex `framer-motion` animations) are re-rendered whenever parent state changes (like switching tabs), causing performance bottlenecks.
+**Action:** Always hoist static data arrays outside the component scope (using screaming snake case like `SCENES`). Wrap components containing heavy `framer-motion` animations or complex sub-trees with `React.memo()` to prevent unnecessary re-renders when parent state changes.
