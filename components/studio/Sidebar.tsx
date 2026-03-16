@@ -3,18 +3,22 @@
 import { useState } from "react";
 import { Mic, FileAudio, MonitorPlay } from "lucide-react";
 
+// ⚡ Bolt Performance Optimization:
+// Hoisted static TYPES array outside component scope to prevent unnecessary array reallocation
+// on every re-render when local states (like resolution, aspect ratio) change.
+// Impact: Reduces memory allocation and garbage collection overhead.
+const TYPES = [
+  { id: "Marketing", label: "تسويق" },
+  { id: "Education", label: "تعليمي" },
+  { id: "Cinematic", label: "سينمائي" },
+  { id: "Documentary", label: "وثائقي" },
+];
+
 export function Sidebar() {
   const [resolution, setResolution] = useState<"4K" | "8K">("4K");
   const [aspectRatio, setAspectRatio] = useState("16:9");
   const [duration, setDuration] = useState("30s");
   const [selectedType, setSelectedType] = useState("Marketing");
-
-  const types = [
-    { id: "Marketing", label: "تسويق" },
-    { id: "Education", label: "تعليمي" },
-    { id: "Cinematic", label: "سينمائي" },
-    { id: "Documentary", label: "وثائقي" },
-  ];
 
   return (
     <aside className="w-80 border-r border-card-border bg-card-bg/50 backdrop-blur flex flex-col h-[calc(100vh-64px)] overflow-y-auto p-4 gap-6 hidden lg:flex">
@@ -25,7 +29,7 @@ export function Sidebar() {
           نوع المشروع
         </h3>
         <div className="grid grid-cols-2 gap-2">
-          {types.map((type) => (
+          {TYPES.map((type) => (
             <button
               key={type.id}
               onClick={() => setSelectedType(type.id)}
