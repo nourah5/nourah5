@@ -1,5 +1,5 @@
 
-> basmah_platform@0.1.0 start
+> basmah_platform@0.1.0 start /app
 > next start
 
 ▲ Next.js 16.1.4
@@ -7,4 +7,4 @@
 - Network:       http://192.168.0.2:3000
 
 ✓ Starting...
-✓ Ready in 1272ms
+✓ Ready in 676ms
