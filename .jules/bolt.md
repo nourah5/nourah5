@@ -1,0 +1,3 @@
+## 2026-03-29 - Array Reallocation and React.memo Optimization
+**Learning:** In React, defining static data arrays inside a component's render function creates a new reference on every render, which can lead to unnecessary re-renders in child components that rely on them or just causes performance degradation due to rapid reallocation. Similarly, passing non-memoized components using framer-motion around can incur significant rendering costs on state changes (e.g. activeTab in a parent component).
+**Action:** Hoist static data structures to module scope (as screaming snake case constants) and wrap computationally heavy or highly-animated components (like graphs using framer-motion) with React.memo.
