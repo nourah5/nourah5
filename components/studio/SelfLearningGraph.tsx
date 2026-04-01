@@ -1,8 +1,11 @@
 "use client";
 
+import { memo } from "react";
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+// ⚡ Bolt: Wrap in memo to prevent unnecessary re-renders of heavy framer-motion animations
+// when parent component (MainContent) state changes (e.g., activeTab)
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +45,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
