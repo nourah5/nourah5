@@ -1,0 +1,3 @@
+## 2025-04-14 - Prevent re-renders on Studio main view
+**Learning:** The `MainContent` component uses local state (`activeTab`) and passes it down. When the tab switches, it re-renders all child components. Static arrays defined in `TemplateGrid` and `Timeline` are re-allocated on every tab switch. `SelfLearningGraph` re-renders which triggers expensive `framer-motion` re-evaluations, making the tab switching slow.
+**Action:** Hoist static data arrays (`scenes`, `templates`) out of component scope into module-level constants. Wrap presentational leaf components (`TemplateGrid`, `Timeline`, `SelfLearningGraph`) in `React.memo` to skip re-rendering when parent state changes.
