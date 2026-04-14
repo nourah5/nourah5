@@ -2,7 +2,11 @@
 
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+import { memo } from "react";
+
+// Optimization: Wrapped in React.memo to prevent expensive framer-motion re-renders
+// when parent components (like MainContent) update their state (e.g. activeTab).
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +46,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
