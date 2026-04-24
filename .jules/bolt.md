@@ -1,0 +1,7 @@
+## 2025-04-24 - React Component Array Instantiation Anti-Pattern
+**Learning:** Found a recurring pattern in the `components/studio/` directory where large, static configuration arrays (`tabs`, `scenes`, `templates`, `types`) were defined inside the render functions of multiple components. In React, this means these arrays are re-allocated in memory on every single render cycle, creating unnecessary work for the garbage collector and slightly slowing down rendering.
+**Action:** When creating or reviewing components, always hoist static data arrays and configuration objects outside the component body. Use screaming snake case (e.g., `TABS`) to indicate they are module-level constants. I applied this fix across `MainContent.tsx`, `Timeline.tsx`, `TemplateGrid.tsx`, and `Sidebar.tsx`.
+
+## 2025-04-24 - Heavy SVG Animations in React
+**Learning:** The `SelfLearningGraph.tsx` component renders a complex SVG animation using `framer-motion`. Because it takes no props, it should theoretically only render once. However, because it was just a standard exported function, any re-render of its parent (`MainContent`) would cause React to reconcile the entire `framer-motion` sub-tree unnecessarily.
+**Action:** Always wrap heavy visual components, especially those utilizing complex SVG paths or animation libraries like `framer-motion` that don't depend on changing props, in `React.memo()`. This prevents parent re-renders from cascading down to expensive UI nodes.
