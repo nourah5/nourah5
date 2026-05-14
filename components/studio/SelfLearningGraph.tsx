@@ -1,8 +1,13 @@
 "use client";
 
+import { memo } from "react";
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+// ⚡ Bolt Performance Optimization: Wrapped SelfLearningGraph in React.memo()
+// Why: Prevents expensive framer-motion re-renders and re-evaluations when parent
+// (MainContent) state like `activeTab` changes.
+// Impact: Reduces CPU cycles by skipping unnecessary render steps for static graph.
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +47,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
