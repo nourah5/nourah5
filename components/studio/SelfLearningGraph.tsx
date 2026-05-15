@@ -1,8 +1,13 @@
 "use client";
 
+import { memo } from "react";
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+// PERFORMANCE OPTIMIZATION: Memoized the component.
+// RATIONALE: This component uses heavy framer-motion animations. Memoization prevents unnecessary
+// re-renders and animation recalculations when the parent (MainContent) state changes.
+// EXPECTED IMPACT: Smoother UI interactions and reduced CPU usage during parent state updates.
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +47,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
