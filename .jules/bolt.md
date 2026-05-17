@@ -1,0 +1,3 @@
+## 2024-06-25 - Prevent Unnecessary Animation Re-renders in Dashboard Layouts
+**Learning:** Heavy animation components (like `framer-motion` svg paths) and list components placed inside layout containers (e.g., `MainContent` handling tab state) will unnecessarily re-render and re-allocate large static arrays on every activeTab state change unless specifically isolated or memoized.
+**Action:** Always hoist static data arrays (e.g., `SCENES`, `TEMPLATES`) out of render functions in stateless or leaf components, and wrap them in `React.memo` when placed inside dynamic parent layouts to prevent expensive layout thrashing.
