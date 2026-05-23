@@ -1,8 +1,12 @@
 "use client";
 
+import { memo } from "react";
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+// Wrapped component in React.memo() to prevent unnecessary re-renders of the heavy
+// framer-motion SVG animations when the parent component's state changes.
+// Performance Impact: Bypasses expensive re-evaluation of animation states and Virtual DOM diffing.
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +46,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
