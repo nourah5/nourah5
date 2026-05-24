@@ -1,15 +1,20 @@
 "use client";
 
+import { memo } from "react";
 import { Plus, GripVertical, Image as ImageIcon, Video, Type } from "lucide-react";
 
-export function Timeline() {
-  const scenes = [
-    { id: 1, type: "image", duration: "5s", title: "المشهد الافتتاحي", icon: ImageIcon },
-    { id: 2, type: "video", duration: "8s", title: "لقطة جوية - الرياض", icon: Video },
-    { id: 3, type: "text", duration: "4s", title: "نص متحرك", icon: Type },
-    { id: 4, type: "image", duration: "5s", title: "شعار الشركة", icon: ImageIcon },
-  ];
+// Hoisted static array to prevent unnecessary reallocation on every render
+// Expected Impact: Reduces garbage collection overhead and memory usage
+const SCENES = [
+  { id: 1, type: "image", duration: "5s", title: "المشهد الافتتاحي", icon: ImageIcon },
+  { id: 2, type: "video", duration: "8s", title: "لقطة جوية - الرياض", icon: Video },
+  { id: 3, type: "text", duration: "4s", title: "نص متحرك", icon: Type },
+  { id: 4, type: "image", duration: "5s", title: "شعار الشركة", icon: ImageIcon },
+];
 
+// Wrapped in memo to prevent unnecessary re-renders when parent MainContent updates
+// Expected Impact: Reduces React reconciliation work
+export const Timeline = memo(function Timeline() {
   return (
     <div className="w-full bg-card-bg/30 border border-card-border rounded-xl p-4 space-y-4">
       <div className="flex items-center justify-between">
@@ -33,7 +38,7 @@ export function Timeline() {
             <div className="absolute -top-1 -left-1.5 w-3 h-3 bg-red-500 transform rotate-45"></div>
         </div>
 
-        {scenes.map((scene) => {
+        {SCENES.map((scene) => {
              const Icon = scene.icon;
              return (
               <div
@@ -76,4 +81,4 @@ export function Timeline() {
       </div>
     </div>
   );
-}
+});
