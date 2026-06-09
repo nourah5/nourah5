@@ -8,16 +8,19 @@ import { TemplateGrid } from "./TemplateGrid";
 import { Timeline } from "./Timeline";
 import { GenerateButton } from "./GenerateButton";
 
+// ⚡ Bolt Optimization: Hoisted static TABS array outside the component.
+// Why: Prevents reallocating the array and its object items on every single render of MainContent.
+// Impact: Reduces garbage collection overhead and minor memory thrashing during active tab switching.
+const TABS = [
+  { id: "search", label: "بحث تلقائي", icon: Search },
+  { id: "text", label: "نص", icon: Type },
+  { id: "image", label: "صور", icon: ImageIcon },
+  { id: "url", label: "رابط موقع", icon: LinkIcon },
+  { id: "footage", label: "لقطات", icon: Film },
+];
+
 export function MainContent() {
   const [activeTab, setActiveTab] = useState("search");
-
-  const tabs = [
-    { id: "search", label: "بحث تلقائي", icon: Search },
-    { id: "text", label: "نص", icon: Type },
-    { id: "image", label: "صور", icon: ImageIcon },
-    { id: "url", label: "رابط موقع", icon: LinkIcon },
-    { id: "footage", label: "لقطات", icon: Film },
-  ];
 
   return (
     <main className="flex-1 p-6 overflow-y-auto">
@@ -44,7 +47,7 @@ export function MainContent() {
 
         {/* Navigation Tabs */}
         <div className="flex justify-center gap-4 border-b border-card-border pb-4 mb-6 overflow-x-auto">
-          {tabs.map((tab) => {
+          {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (

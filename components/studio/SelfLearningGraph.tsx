@@ -1,8 +1,12 @@
 "use client";
 
+import { memo } from "react";
 import { motion } from "framer-motion";
 
-export function SelfLearningGraph() {
+// ⚡ Bolt Optimization: Wrapped SelfLearningGraph in React.memo.
+// Why: The SVG graph uses Framer Motion paths which are expensive to re-evaluate. The component has no props and doesn't need to re-render when the parent state changes.
+// Impact: Eliminates wasteful re-renders of the complex SVG tree, making UI interactions (like tab switching) measurably smoother.
+export const SelfLearningGraph = memo(function SelfLearningGraph() {
   return (
     <div className="relative w-full h-32 bg-gradient-to-r from-card-bg to-card-bg/50 border border-card-border rounded-xl overflow-hidden p-4 flex flex-col justify-between">
       <div className="flex justify-between items-start z-10">
@@ -42,4 +46,4 @@ export function SelfLearningGraph() {
       </div>
     </div>
   );
-}
+});
