@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, memo } from "react";
 import { Search, Type, Image as ImageIcon, Link as LinkIcon, Film } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { SelfLearningGraph } from "./SelfLearningGraph";
@@ -8,16 +8,19 @@ import { TemplateGrid } from "./TemplateGrid";
 import { Timeline } from "./Timeline";
 import { GenerateButton } from "./GenerateButton";
 
-export function MainContent() {
-  const [activeTab, setActiveTab] = useState("search");
+// ⚡ Bolt Optimization: Hoisted static tabs array
+// Why: Prevents recreation of the array on every activeTab state update.
+// Impact: Reduces memory allocation overhead.
+const TABS = [
+  { id: "search", label: "بحث تلقائي", icon: Search },
+  { id: "text", label: "نص", icon: Type },
+  { id: "image", label: "صور", icon: ImageIcon },
+  { id: "url", label: "رابط موقع", icon: LinkIcon },
+  { id: "footage", label: "لقطات", icon: Film },
+];
 
-  const tabs = [
-    { id: "search", label: "بحث تلقائي", icon: Search },
-    { id: "text", label: "نص", icon: Type },
-    { id: "image", label: "صور", icon: ImageIcon },
-    { id: "url", label: "رابط موقع", icon: LinkIcon },
-    { id: "footage", label: "لقطات", icon: Film },
-  ];
+export const MainContent = memo(function MainContent() {
+  const [activeTab, setActiveTab] = useState("search");
 
   return (
     <main className="flex-1 p-6 overflow-y-auto">
@@ -44,7 +47,7 @@ export function MainContent() {
 
         {/* Navigation Tabs */}
         <div className="flex justify-center gap-4 border-b border-card-border pb-4 mb-6 overflow-x-auto">
-          {tabs.map((tab) => {
+          {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
@@ -90,4 +93,4 @@ export function MainContent() {
       </div>
     </main>
   );
-}
+});
