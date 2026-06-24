@@ -1,0 +1,3 @@
+## 2024-06-24 - [React Static Data Anti-Pattern]
+**Learning:** This codebase frequently defines static data arrays (e.g., `tabs`, `templates`, `scenes`) inside component render functions. This is a common React anti-pattern that causes unnecessary array recreation on every render, which is particularly problematic when combined with state changes (like `activeTab`) and expensive child components (like `framer-motion` animations).
+**Action:** When working on performance optimizations, actively look for static arrays inside render functions. Hoist them to module-level constants (using SCREAMING_SNAKE_CASE) and wrap child components in `React.memo` to prevent cascading re-renders.
